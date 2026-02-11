@@ -1,0 +1,68 @@
+.portfolio-controls {
+  display: grid;
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-2xl);
+}
+
+.portfolio-search input {
+  width: 100%;
+  max-width: 420px;
+  padding: var(--spacing-md) var(--spacing-lg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  font-size: var(--font-base);
+  color: var(--text-primary);
+  background: var(--bg-primary);
+}
+
+.portfolio-search input:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.2);
+}
+
+.portfolio-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+.portfolio-filter-btn {
+  min-height: 38px;
+  padding: 0 var(--spacing-lg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-full);
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  font-size: var(--font-sm);
+  font-weight: 600;
+}
+
+.portfolio-filter-btn.active,
+.portfolio-filter-btn:hover {
+  border-color: rgba(13, 148, 136, 0.45);
+  background: rgba(20, 184, 166, 0.14);
+  color: var(--primary-dark);
+}
+
+[data-theme='dark'] .portfolio-search input {
+  background: var(--bg-tertiary);
+  border-color: #334155;
+  color: var(--text-primary);
+}
+
+[data-theme='dark'] .portfolio-search input::placeholder {
+  color: #94a3b8;
+}
+
+[data-theme='dark'] .portfolio-filter-btn {
+  background: linear-gradient(180deg, rgba(22, 33, 54, 0.96), rgba(16, 26, 44, 0.96));
+  border-color: rgba(71, 85, 105, 0.6);
+  color: var(--text-secondary);
+}
+
+[data-theme='dark'] .portfolio-filter-btn.active,
+[data-theme='dark'] .portfolio-filter-btn:hover {
+  color: var(--white);
+  border-color: rgba(45, 212, 191, 0.6);
+  background: linear-gradient(90deg, rgba(13, 148, 136, 0.5), rgba(13, 148, 136, 0.12));
+}

@@ -1,6 +1,6 @@
 /* Feature Card Styles */
 .feature-card {
-  background: var(--white);
+  background: var(--bg-primary);
   border-radius: var(--border-radius-lg);
   padding: var(--spacing-2xl);
   text-align: left;
@@ -105,6 +105,29 @@
   transform: translateX(8px);
 }
 
+[data-theme='dark'] .feature-card {
+  background: linear-gradient(180deg, rgba(22, 33, 54, 0.96), rgba(16, 26, 44, 0.96));
+  border-color: rgba(71, 85, 105, 0.6);
+  box-shadow: var(--shadow-lg);
+}
+
+[data-theme='dark'] .feature-icon-wrapper {
+  background: linear-gradient(135deg, rgba(45, 212, 191, 0.24), rgba(45, 212, 191, 0.1));
+}
+
+[data-theme='dark'] .feature-card .feature-title {
+  color: var(--text-primary);
+}
+
+[data-theme='dark'] .feature-card .feature-description {
+  color: var(--text-secondary);
+}
+
+[data-theme='dark'] .home .feature-card,
+[data-theme='dark'] .services .feature-card {
+  background: linear-gradient(180deg, rgba(22, 33, 54, 0.96), rgba(16, 26, 44, 0.96));
+}
+
 /* Responsive Design */
 @media (max-width: 768px) {
   .feature-card {
@@ -128,4 +151,3 @@
     font-size: var(--font-sm);
   }
 }
-

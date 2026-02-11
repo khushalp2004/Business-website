@@ -88,3 +88,27 @@
   --header-height: 80px;
 }
 
+[data-theme='dark'] {
+  --primary-color: #2dd4bf;
+  --primary-dark: #14b8a6;
+  --primary-light: #5eead4;
+  --primary-pale: rgba(45, 212, 191, 0.18);
+
+  --bg-primary: #0b1220;
+  --bg-secondary: #101a2c;
+  --bg-tertiary: #162136;
+  --bg-dark: #020617;
+
+  --text-primary: #e2e8f0;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-light: #ffffff;
+
+  --border-color: #23314c;
+
+  --shadow-sm: 0 1px 2px rgba(2, 6, 23, 0.4);
+  --shadow: 0 4px 10px rgba(2, 6, 23, 0.45);
+  --shadow-md: 0 12px 20px rgba(2, 6, 23, 0.5);
+  --shadow-lg: 0 20px 28px rgba(2, 6, 23, 0.55);
+  --shadow-xl: 0 26px 40px rgba(2, 6, 23, 0.6);
+}

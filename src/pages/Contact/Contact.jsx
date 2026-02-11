@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import MapEmbed from '../../components/MapEmbed/MapEmbed.jsx'
+import { submitContactForm } from '../../services/contactApi.js'
 import './Contact.css'
 
 function Contact() {
@@ -13,6 +15,7 @@ function Contact() {
 
   const [formStatus, setFormStatus] = useState('')
   const [focusedField, setFocusedField] = useState('')
+  const [errors, setErrors] = useState({})
 
   const handleChange = (e) => {
     const { name, value } = e.target
@@ -20,20 +23,58 @@ function Contact() {
       ...prev,
       [name]: value
     }))
+    if (errors[name]) {
+      setErrors((prevErrors) => ({ ...prevErrors, [name]: '' }))
+    }
   }
 
-  const handleSubmit = (e) => {
+  const validate = () => {
+    const nextErrors = {}
+    if (!formData.name.trim()) {
+      nextErrors.name = 'Name is required.'
+    }
+
+    if (!formData.email.trim()) {
+      nextErrors.email = 'Email is required.'
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+      nextErrors.email = 'Please enter a valid email address.'
+    }
+
+    if (!formData.subject) {
+      nextErrors.subject = 'Please select a subject.'
+    }
+
+    if (!formData.message.trim()) {
+      nextErrors.message = 'Message is required.'
+    } else if (formData.message.trim().length < 20) {
+      nextErrors.message = 'Message should be at least 20 characters.'
+    }
+
+    setErrors(nextErrors)
+    return Object.keys(nextErrors).length === 0
+  }
+
+  const handleSubmit = async (e) => {
     e.preventDefault()
+    if (!validate()) {
+      setFormStatus('error')
+      return
+    }
+
     setFormStatus('submitting')
 
-    setTimeout(() => {
+    try {
+      await submitContactForm(formData)
       setFormStatus('success')
+      setErrors({})
       setFormData({ name: '', email: '', phone: '', subject: '', budget: '', message: '' })
 
       setTimeout(() => {
         setFormStatus('')
       }, 5000)
-    }, 1500)
+    } catch (error) {
+      setFormStatus('error')
+    }
   }
 
   const contactInfo = [
@@ -54,8 +95,8 @@ function Contact() {
         </svg>
       ),
       title: 'Call Us',
-      details: '(555) 123-4567',
-      subtext: 'Mon-Fri, 9am-6pm EST'
+      details: '123456789',
+      subtext: 'Mon-Fri, 9am-6pm IST'
     },
     {
       icon: (
@@ -65,8 +106,8 @@ function Contact() {
         </svg>
       ),
       title: 'Visit Us',
-      details: '123 Business Street',
-      subtext: 'New York, NY 10001'
+      details: 'Takshashila, Vastral',
+      subtext: 'Ahmedabad, 382418'
     }
   ]
 
@@ -141,7 +182,10 @@ function Contact() {
                     onBlur={() => setFocusedField('')}
                     required
                     placeholder="John Doe"
+                    aria-invalid={Boolean(errors.name)}
+                    aria-describedby={errors.name ? 'name-error' : undefined}
                   />
+                  {errors.name && <span id="name-error" className="form-error">{errors.name}</span>}
                 </div>
                 <div className={`form-group ${focusedField === 'email' ? 'focused' : ''}`}>
                   <label htmlFor="email">Email Address *</label>
@@ -155,7 +199,10 @@ function Contact() {
                     onBlur={() => setFocusedField('')}
                     required
                     placeholder="john@example.com"
+                    aria-invalid={Boolean(errors.email)}
+                    aria-describedby={errors.email ? 'email-error' : undefined}
                   />
+                  {errors.email && <span id="email-error" className="form-error">{errors.email}</span>}
                 </div>
               </div>
 
@@ -193,6 +240,7 @@ function Contact() {
                     <option value="careers">Careers</option>
                     <option value="other">Other</option>
                   </select>
+                  {errors.subject && <span className="form-error">{errors.subject}</span>}
                 </div>
               </div>
 
@@ -227,7 +275,10 @@ function Contact() {
                   required
                   rows="5"
                   placeholder="Tell us about your project or inquiry..."
+                  aria-invalid={Boolean(errors.message)}
+                  aria-describedby={errors.message ? 'message-error' : undefined}
                 ></textarea>
+                {errors.message && <span id="message-error" className="form-error">{errors.message}</span>}
               </div>
 
               <button
@@ -261,10 +312,17 @@ function Contact() {
                   </div>
                 </div>
               )}
+              {formStatus === 'error' && Object.keys(errors).length > 0 && (
+                <p className="form-submit-error" role="alert">
+                  Please fix the highlighted fields and try again.
+                </p>
+              )}
             </form>
           </div>
         </div>
       </section>
+
+      <MapEmbed />
 
       {/* FAQ Section */}
       <section className="faq-section section">
@@ -288,4 +346,3 @@ function Contact() {
 }
 
 export default Contact
-

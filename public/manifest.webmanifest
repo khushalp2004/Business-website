@@ -1,0 +1,16 @@
+{
+  "name": "BusinessCorp",
+  "short_name": "BusinessCorp",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0d9488",
+  "description": "Modern business website built with React and accessible-first best practices.",
+  "icons": [
+    {
+      "src": "/vite.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
